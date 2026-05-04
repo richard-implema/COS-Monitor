@@ -1,0 +1,70 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/sap/ZCOS_BINDING/$metadata">
+        <edmx:Include Namespace="cds_zcos_service"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="local">
+            <Annotations Target="cds_zcos_service.ZCOS_DDType">
+                <Annotation Term="UI.LineItem">
+                    <Collection>
+                        <Record Type="UI.DataFieldForAnnotation">
+                            <PropertyValue Property="Label" String="Processing status"/>
+                            <PropertyValue Property="Target" AnnotationPath="@UI.DataPoint#completion"/>
+                        </Record>
+                        <Record Type="UI.DataFieldWithUrl">
+                            <PropertyValue Property="Value" Path="log_bin"/>
+                            <PropertyValue Property="Url" Path="virtual_url_bin"/>
+                        </Record>
+                        <Record Type="UI.DataFieldWithUrl">
+                            <PropertyValue Property="Value" Path="log_hu"/>
+                            <PropertyValue Property="Url" Path="virtual_url_hu"/>
+                        </Record>
+                        <Record Type="UI.DataFieldWithUrl">
+                            <PropertyValue Property="Value" Path="log_inbound"/>
+                            <PropertyValue Property="Url" Path="virtual_url_inbound"/>
+                        </Record>
+                        <Record Type="UI.DataFieldWithUrl">
+                            <PropertyValue Property="Value" Path="log_outbound"/>
+                            <PropertyValue Property="Url" Path="virtual_url_outbound"/>
+                        </Record>
+                        <Record Type="UI.DataFieldWithUrl">
+                            <PropertyValue Property="Value" Path="log_gi"/>
+                            <PropertyValue Property="Url" Path="virtual_url_gi"/>
+                        </Record>
+                        <Record Type="UI.DataFieldWithUrl">
+                            <PropertyValue Property="Value" Path="log_conf_wo"/>
+                            <PropertyValue Property="Url" Path="virtual_url_conf_wo"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Criticality" Path="status_conf_wo"/>
+                            <PropertyValue Property="Value" Path="icon_conf_wo"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Criticality" Path="status_gi"/>
+                            <PropertyValue Property="Value" Path="icon_gi"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Criticality" Path="status_outbound"/>
+                            <PropertyValue Property="Value" Path="icon_outbound"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Criticality" Path="status_inbound"/>
+                            <PropertyValue Property="Value" Path="icon_inbound"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Criticality" Path="status_hu"/>
+                            <PropertyValue Property="Value" Path="icon_hu"/>
+                        </Record>
+                        <Record Type="UI.DataField">
+                            <PropertyValue Property="Criticality" Path="status_bin"/>
+                            <PropertyValue Property="Value" Path="icon_bin"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
